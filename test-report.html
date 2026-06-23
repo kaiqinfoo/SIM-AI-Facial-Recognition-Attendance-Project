@@ -1,0 +1,277 @@
+<html><head><meta charset="utf-8"/><title>Test Report</title><style type="text/css">:root {
+  --text-primary: #111;
+  --text-secondary: #4f4f4f;
+  --success: #006633;
+  --success-bright: #80ffbf;
+  --danger: #cc071e;
+  --danger-bright: #fbdfe0;
+  --warning: #995c00;
+  --warning-bright: #ffeea8;
+  --panel: #eee;
+  --border: #949494;
+  --disabled: #6b6b6b;
+}
+
+html,
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-primary);
+}
+body {
+  padding: 2rem 1rem;
+}
+.jesthtml-content {
+  margin: 0 auto;
+  max-width: 70rem;
+}
+header {
+  display: flex;
+  align-items: center;
+}
+#title {
+  margin: 0;
+  flex-grow: 1;
+}
+#logo {
+  height: 4rem;
+}
+#timestamp {
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+#metadata-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.additional-information-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+}
+
+/** SUMMARY */
+#summary {
+  color: var(--text-primary);
+  display: flex;
+  font-family: monospace;
+  font-size: 1rem;
+}
+#summary > div {
+  margin-right: 0.5rem;
+  background: var(--panel);
+  padding: 1rem;
+  min-width: 15rem;
+}
+#summary > div:last-child {
+  margin-right: 0;
+}
+@media only screen and (max-width: 720px) {
+  #summary {
+    flex-direction: column;
+  }
+  #summary > div {
+    margin-right: 0;
+    margin-top: 1rem;
+  }
+  #summary > div:first-child {
+    margin-top: 0;
+  }
+}
+
+.summary-total {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.summary-passed {
+  color: var(--success);
+  border-left: 0.4rem solid var(--success);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-failed,
+.summary-obsolete-snapshots {
+  color: var(--danger);
+  border-left: 0.4rem solid var(--danger);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-pending {
+  color: var(--warning);
+  border-left: 0.4rem solid var(--warning);
+  padding-left: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.summary-empty {
+  color: var(--disabled);
+  border-left: 0.4rem solid var(--disabled);
+  margin-bottom: 0.15rem;
+}
+
+.test-result {
+  padding: 1rem;
+  margin-bottom: 0.25rem;
+}
+.test-result:last-child {
+  border: 0;
+}
+.test-result.passed {
+  background-color: var(--success-bright);
+  color: var(--success);
+}
+.test-result.failed {
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.test-result.pending {
+  background-color: var(--warning-bright);
+  color: var(--warning);
+}
+
+.test-info {
+  display: flex;
+  justify-content: space-between;
+}
+.test-suitename {
+  width: 20%;
+  text-align: left;
+  font-weight: bold;
+  word-break: break-word;
+}
+.test-title {
+  width: 40%;
+  text-align: left;
+  font-style: italic;
+}
+.test-status {
+  width: 20%;
+  text-align: right;
+}
+.test-duration {
+  width: 10%;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.failureMessages {
+  padding: 0 1rem;
+  margin-top: 1rem;
+  border-top: 1px dashed var(--danger);
+}
+.failureMessages.suiteFailure {
+  border-top: none;
+}
+.failureMsg {
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+
+.suite-container {
+  margin-bottom: 1rem;
+}
+.suite-info {
+  padding: 1rem;
+  background-color: var(--panel);
+  color: var(--text-secondary);
+  border: 0.15rem solid;
+  border-color: var(--panel);
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.suite-info:hover {
+  border-color: var(--border);
+  cursor: pointer;
+}
+.suite-info .suite-path {
+  word-break: break-all;
+  flex-grow: 1;
+  font-family: monospace;
+  font-size: 1rem;
+}
+.suite-info .suite-time {
+  margin-left: 1rem;
+  padding: 0.2rem 0.3rem;
+  font-size: 0.85rem;
+}
+.suite-info .suite-time.warn {
+  background-color: var(--danger);
+  color: #fff;
+}
+.suite-info:before {
+  content: "\2303";
+  display: inline-block;
+  margin-right: 1rem;
+  transform: rotate(180deg) translateY(0.15rem);
+}
+.suite-container[open] .suite-info:before {
+  transform: rotate(0deg) translateY(0.15rem);
+}
+
+/* CONSOLE LOGS */
+.suite-consolelog {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--panel);
+}
+.suite-consolelog-header {
+  font-weight: bold;
+}
+.suite-consolelog-item {
+  padding: 0.5rem;
+}
+.suite-consolelog-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-consolelog-item-origin {
+  color: var(--text-secondary);
+  font-weight: bold;
+}
+.suite-consolelog-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+
+/* OBSOLETE SNAPSHOTS */
+.suite-obsolete-snapshots {
+  margin-bottom: 0.25rem;
+  padding: 1rem;
+  background-color: var(--danger-bright);
+  color: var(--danger);
+}
+.suite-obsolete-snapshots-header {
+  font-weight: bold;
+}
+.suite-obsolete-snapshots-item {
+  padding: 0.5rem;
+}
+.suite-obsolete-snapshots-item pre {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  white-space: -moz-pre-wrap;
+  white-space: -pre-wrap;
+  white-space: -o-pre-wrap;
+  word-wrap: break-word;
+}
+.suite-obsolete-snapshots-item-message {
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0 0.5rem;
+}
+</style></head><body><main class="jesthtml-content"><header><h1 id="title">Test Report</h1></header><section id="metadata-container"><div id="timestamp">Started: 2026-02-01 21:07:22</div><div id="summary"><div id="suite-summary"><div class="summary-total">Suites (7)</div><div class="summary-passed ">7 passed</div><div class="summary-failed  summary-empty">0 failed</div><div class="summary-pending  summary-empty">0 pending</div></div><div id="test-summary"><div class="summary-total">Tests (88)</div><div class="summary-passed ">88 passed</div><div class="summary-failed  summary-empty">0 failed</div><div class="summary-pending  summary-empty">0 pending</div></div></div></section><details id="suite-1" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">D:\Personal\Sch\SIM\FYP\FYP-25-S4-07P_SourceCode\frontend\src\Boundary-Components\Roles\Student\UploadImageVerifyView\UploadImageVerifyView.test.js</div><div class="suite-time">1.254s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should render static UI text when view loads</div><div class="test-status">passed</div><div class="test-duration">0.155s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should render video and canvas elements when view loads</div><div class="test-status">passed</div><div class="test-duration">0.011s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should invoke face detection for reference image when initializing</div><div class="test-status">passed</div><div class="test-duration">0.039s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should start camera and load face-api models when initializing</div><div class="test-status">passed</div><div class="test-duration">0.017s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should set video srcObject after getUserMedia resolves</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should stop video tracks when component unmounts</div><div class="test-status">passed</div><div class="test-duration">0.023s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should start interval after initialization</div><div class="test-status">passed</div><div class="test-duration">0.007s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should clear interval on unmount</div><div class="test-status">passed</div><div class="test-duration">0.01s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should use imgURL from location state when provided</div><div class="test-status">passed</div><div class="test-duration">0.081s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should handle empty face data without throwing</div><div class="test-status">passed</div><div class="test-duration">0.024s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">UploadImageVerifyView</div><div class="test-title">Should invoke detection when interval callback runs</div><div class="test-status">passed</div><div class="test-duration">0.026s</div></div></div></div></details><details id="suite-2" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">D:\Personal\Sch\SIM\FYP\FYP-25-S4-07P_SourceCode\frontend\src\Boundary-Components\Roles\Student\TakeAttendanceView\TakeAttendanceView.test.js</div><div class="suite-time">0.38s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">TakeAttendanceView</div><div class="test-title">Should show location error when location is not allowed</div><div class="test-status">passed</div><div class="test-duration">0.054s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">TakeAttendanceView</div><div class="test-title">Should navigate to OTP page when manual check-in is selected</div><div class="test-status">passed</div><div class="test-duration">0.052s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">TakeAttendanceView</div><div class="test-title">Should show network error when network is not allowed</div><div class="test-status">passed</div><div class="test-duration">0.01s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">TakeAttendanceView</div><div class="test-title">Should render camera status when validations pass</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">TakeAttendanceView</div><div class="test-title">Should show permission error when geolocation fails</div><div class="test-status">passed</div><div class="test-duration">0.027s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">TakeAttendanceView</div><div class="test-title">Should show module code and class time when current class exists</div><div class="test-status">passed</div><div class="test-duration">0.031s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">TakeAttendanceView</div><div class="test-title">Should show fallback when no current class is available</div><div class="test-status">passed</div><div class="test-duration">0.031s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">TakeAttendanceView</div><div class="test-title">Should render manual check-in button when view loads</div><div class="test-status">passed</div><div class="test-duration">0.03s</div></div></div></div></details><details id="suite-3" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">D:\Personal\Sch\SIM\FYP\FYP-25-S4-07P_SourceCode\frontend\src\Boundary-Components\Roles\Lecturer\AppealView\AppealView.test.js</div><div class="suite-time">2.011s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should allow sending a review when comment is provided</div><div class="test-status">passed</div><div class="test-duration">0.415s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should not send review when comment is empty</div><div class="test-status">passed</div><div class="test-duration">0.103s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should filter appeals when search term does not match</div><div class="test-status">passed</div><div class="test-duration">0.05s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should filter appeals by status selection</div><div class="test-status">passed</div><div class="test-duration">0.074s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should render attachment badges when present</div><div class="test-status">passed</div><div class="test-duration">0.075s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should not render appeals when lecturer id is missing</div><div class="test-status">passed</div><div class="test-duration">0.03s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should open edit review mode when edit button is clicked</div><div class="test-status">passed</div><div class="test-duration">0.079s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should cancel review editing when cancel is clicked</div><div class="test-status">passed</div><div class="test-duration">0.116s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should keep appeal card collapsed by default</div><div class="test-status">passed</div><div class="test-duration">0.074s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should expand and collapse appeal card on click</div><div class="test-status">passed</div><div class="test-duration">0.063s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">AppealView (Lecturer)</div><div class="test-title">Should show pending count in stats card</div><div class="test-status">passed</div><div class="test-duration">0.056s</div></div></div></div></details><details id="suite-4" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">D:\Personal\Sch\SIM\FYP\FYP-25-S4-07P_SourceCode\frontend\src\Boundary-Components\Roles\Admin\ManageClassView\ManageClassView.test.js</div><div class="suite-time">2.071s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">creates a new class</div><div class="test-status">passed</div><div class="test-duration">0.305s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">does not create class when name is empty</div><div class="test-status">passed</div><div class="test-duration">0.137s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">Should open edit prompt when Edit is clicked</div><div class="test-status">passed</div><div class="test-duration">0.072s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">saves a student class assignment</div><div class="test-status">passed</div><div class="test-duration">0.085s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">does not save student class when no changes</div><div class="test-status">passed</div><div class="test-duration">0.054s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">Should disable Save button when no pending changes</div><div class="test-status">passed</div><div class="test-duration">0.077s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">Should enable Save button when student class changes</div><div class="test-status">passed</div><div class="test-duration">0.065s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">Should call delete API only when confirm returns true</div><div class="test-status">passed</div><div class="test-duration">0.06s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">deletes a class when confirmed</div><div class="test-status">passed</div><div class="test-duration">0.045s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">shows empty classes message</div><div class="test-status">passed</div><div class="test-duration">0.031s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">shows empty students message</div><div class="test-status">passed</div><div class="test-duration">0.033s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">cancels pending student class change</div><div class="test-status">passed</div><div class="test-duration">0.105s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ManageClassView (Admin)</div><div class="test-title">starts edit class flow via SweetAlert</div><div class="test-status">passed</div><div class="test-duration">0.11s</div></div></div></div></details><details id="suite-5" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">D:\Personal\Sch\SIM\FYP\FYP-25-S4-07P_SourceCode\frontend\src\Boundary-Components\Roles\Student\StudentView.test.js</div><div class="suite-time">2.068s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should render welcome text when username is provided in location state</div><div class="test-status">passed</div><div class="test-duration">0.245s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should fall back to Student when username is missing</div><div class="test-status">passed</div><div class="test-duration">0.036s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should show default reminder when no sessions exist</div><div class="test-status">passed</div><div class="test-duration">0.048s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should show loading reminder when sessions are being fetched</div><div class="test-status">passed</div><div class="test-duration">0.031s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should render today's sessions reminder when sessions exist</div><div class="test-status">passed</div><div class="test-duration">0.067s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should show session count when multiple sessions exist</div><div class="test-status">passed</div><div class="test-duration">0.042s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should navigate to checkout when current session exists</div><div class="test-status">passed</div><div class="test-duration">0.094s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should not render checkout card when no current session exists</div><div class="test-status">passed</div><div class="test-duration">0.046s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should render default reminder text when no sessions and not loading</div><div class="test-status">passed</div><div class="test-duration">0.047s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should render welcome header fallback when location state is missing</div><div class="test-status">passed</div><div class="test-duration">0.046s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should not call checkclassExist when institutional_id is missing</div><div class="test-status">passed</div><div class="test-duration">0.034s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should call checkclassExist with institutional_id payload</div><div class="test-status">passed</div><div class="test-duration">0.044s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should render class name as N/A when missing in session data</div><div class="test-status">passed</div><div class="test-duration">0.061s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should render timetable button</div><div class="test-status">passed</div><div class="test-duration">0.031s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should render check-in button</div><div class="test-status">passed</div><div class="test-duration">0.062s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should render reminder card header</div><div class="test-status">passed</div><div class="test-duration">0.047s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should navigate to QR scan when Check In is clicked</div><div class="test-status">passed</div><div class="test-duration">0.046s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">StudentView</div><div class="test-title">Should navigate to timetable when View Class Timetable is clicked</div><div class="test-status">passed</div><div class="test-duration">0.022s</div></div></div></div></details><details id="suite-6" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">D:\Personal\Sch\SIM\FYP\FYP-25-S4-07P_SourceCode\frontend\src\Boundary-Components\Roles\Lecturer\ScheduleSessionView\ScheduleSessionView.test.js</div><div class="suite-time">2.336s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should show alert when submitting with empty form</div><div class="test-status">passed</div><div class="test-duration">0.276s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should block submit when session title is missing</div><div class="test-status">passed</div><div class="test-duration">0.092s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should block submit when module is not selected</div><div class="test-status">passed</div><div class="test-duration">0.075s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should block submit when location unavailable even with all fields</div><div class="test-status">passed</div><div class="test-duration">0.218s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should submit session and navigate after success</div><div class="test-status">passed</div><div class="test-duration">0.172s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should show availability message when location is available</div><div class="test-status">passed</div><div class="test-duration">0.136s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should show unavailable message when location is occupied</div><div class="test-status">passed</div><div class="test-duration">0.111s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should block submit when location is unavailable</div><div class="test-status">passed</div><div class="test-duration">0.124s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should close time picker when clicking outside</div><div class="test-status">passed</div><div class="test-duration">0.046s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should render module options from API</div><div class="test-status">passed</div><div class="test-duration">0.031s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should render class options from API</div><div class="test-status">passed</div><div class="test-duration">0.032s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should render location options from API</div><div class="test-status">passed</div><div class="test-duration">0.031s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should toggle time picker when clicking time field</div><div class="test-status">passed</div><div class="test-duration">0.03s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should allow changing grace period input</div><div class="test-status">passed</div><div class="test-duration">0.025s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ScheduleSessionView</div><div class="test-title">Should allow changing session duration input</div><div class="test-status">passed</div><div class="test-duration">0.024s</div></div></div></div></details><details id="suite-7" class="suite-container" open=""><summary class="suite-info"><div class="suite-path">D:\Personal\Sch\SIM\FYP\FYP-25-S4-07P_SourceCode\frontend\src\App.test.js</div><div class="suite-time">2.527s</div></summary><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should show loading spinner when app mounts</div><div class="test-status">passed</div><div class="test-duration">0.061s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should render navbar when role is lecturer</div><div class="test-status">passed</div><div class="test-duration">0.03s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should hide navbar when role is unregistered on public route</div><div class="test-status">passed</div><div class="test-duration">0.016s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should render expanded sidebar when lecturer is on dashboard</div><div class="test-status">passed</div><div class="test-duration">0.011s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should render protected routes when role is admin</div><div class="test-status">passed</div><div class="test-duration">0.02s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should call connectAPI when app mounts</div><div class="test-status">passed</div><div class="test-duration">0.015s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should render safely when user data is missing</div><div class="test-status">passed</div><div class="test-duration">0.014s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should hide navbar on login route</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should add noSidebar class on public route</div><div class="test-status">passed</div><div class="test-duration">0.014s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should collapse sidebar on login route</div><div class="test-status">passed</div><div class="test-duration">0.024s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should show navbar for student role on student route</div><div class="test-status">passed</div><div class="test-duration">0.016s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">App rendering</div><div class="test-title">Should expand sidebar on student dashboard route</div><div class="test-status">passed</div><div class="test-duration">0.031s</div></div></div></div></details></main></body></html>
